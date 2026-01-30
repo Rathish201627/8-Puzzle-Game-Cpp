@@ -1,0 +1,246 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║     PYTHON & STREAMLIT INSTALLATION GUIDE (STEP-BY-STEP)       ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+🔴 PROBLEM: Python இல்லை / Streamlit install ஆகவில்லை
+══════════════════════════════════════════════════════════════════
+
+
+📥 SOLUTION: PYTHON INSTALL செய்யுங்கள்
+══════════════════════════════════════════════════════════════════
+
+STEP 1: PYTHON DOWNLOAD
+────────────────────────────────────────────────────────────────
+1. இந்த link open செய்யுங்கள்:
+   https://www.python.org/downloads/
+
+2. "Download Python 3.x.x" button click செய்யுங்கள்
+   (Latest version download ஆகும்)
+
+3. Downloaded file (.exe) run செய்யுங்கள்
+
+
+STEP 2: PYTHON INSTALL
+────────────────────────────────────────────────────────────────
+⚠️ IMPORTANT: Install செய்யும்போது:
+
+1. ✅ "Add Python to PATH" checkbox TICK செய்யுங்கள்
+   (இது மிக முக்கியம்!)
+
+2. "Install Now" click செய்யுங்கள்
+
+3. Installation முடியும் வரை காத்திருங்கள்
+
+4. "Close" click செய்யுங்கள்
+
+
+STEP 3: VERIFY PYTHON INSTALLATION
+────────────────────────────────────────────────────────────────
+1. PowerShell அல்லது CMD open செய்யுங்கள்
+
+2. இந்த command type செய்யுங்கள்:
+   python --version
+
+3. Python version தெரிய வேண்டும் (Example: Python 3.12.0)
+
+4. தெரியவில்லை என்றால்:
+   - Computer restart செய்யுங்கள்
+   - மீண்டும் try செய்யுங்கள்
+
+
+STEP 4: INSTALL STREAMLIT & NUMPY
+────────────────────────────────────────────────────────────────
+1. PowerShell open செய்யுங்கள்
+
+2. Project folder க்கு செல்லுங்கள்:
+   cd "c:\Users\sarat\OneDrive\Desktop\New folder\8-Puzzle game\web_app"
+
+3. இந்த command run செய்யுங்கள்:
+   python -m pip install streamlit numpy
+
+4. Installation முடியும் வரை காத்திருங்கள் (2-3 minutes)
+
+
+STEP 5: RUN THE WEB APP
+────────────────────────────────────────────────────────────────
+1. Same folder இல் இருங்கள்:
+   cd "c:\Users\sarat\OneDrive\Desktop\New folder\8-Puzzle game\web_app"
+
+2. App run செய்யுங்கள்:
+   streamlit run app.py
+
+3. Browser automatically open ஆகும்!
+
+4. இல்லை என்றால் manually open செய்யுங்கள்:
+   http://localhost:8501
+
+
+══════════════════════════════════════════════════════════════════
+                    ALTERNATIVE METHODS
+══════════════════════════════════════════════════════════════════
+
+METHOD 1: Using py command (Windows)
+────────────────────────────────────────────────────────────────
+py --version
+py -m pip install streamlit numpy
+py -m streamlit run app.py
+
+
+METHOD 2: Using python3 command
+────────────────────────────────────────────────────────────────
+python3 --version
+python3 -m pip install streamlit numpy
+python3 -m streamlit run app.py
+
+
+METHOD 3: Direct pip (if PATH is set)
+────────────────────────────────────────────────────────────────
+pip install streamlit numpy
+streamlit run app.py
+
+
+══════════════════════════════════════════════════════════════════
+                    TROUBLESHOOTING
+══════════════════════════════════════════════════════════════════
+
+❌ ERROR: "Python was not found"
+────────────────────────────────────────────────────────────────
+SOLUTION:
+1. Python install செய்யவில்லை
+2. "Add Python to PATH" tick செய்யவில்லை
+3. Computer restart செய்யுங்கள்
+4. Python மீண்டும் install செய்யுங்கள் (PATH option tick செய்து)
+
+
+❌ ERROR: "pip is not recognized"
+────────────────────────────────────────────────────────────────
+SOLUTION:
+python -m pip install streamlit numpy
+(instead of just: pip install streamlit numpy)
+
+
+❌ ERROR: "streamlit is not recognized"
+────────────────────────────────────────────────────────────────
+SOLUTION:
+python -m streamlit run app.py
+(instead of just: streamlit run app.py)
+
+
+❌ ERROR: "Permission denied"
+────────────────────────────────────────────────────────────────
+SOLUTION:
+1. PowerShell/CMD ஐ "Run as Administrator" செய்யுங்கள்
+2. மீண்டும் install command run செய்யுங்கள்
+
+
+❌ ERROR: "Port 8501 is already in use"
+────────────────────────────────────────────────────────────────
+SOLUTION:
+streamlit run app.py --server.port 8502
+(Different port use செய்யுங்கள்)
+
+
+══════════════════════════════════════════════════════════════════
+                    QUICK COMMANDS REFERENCE
+══════════════════════════════════════════════════════════════════
+
+Check Python:
+  python --version
+
+Install packages:
+  python -m pip install streamlit numpy
+
+Run web app:
+  python -m streamlit run app.py
+
+Alternative run:
+  streamlit run app.py
+
+
+══════════════════════════════════════════════════════════════════
+                    COMPLETE INSTALLATION SCRIPT
+══════════════════════════════════════════════════════════════════
+
+இந்த commands ஐ ஒன்றன் பின் ஒன்றாக run செய்யுங்கள்:
+
+# 1. Check Python
+python --version
+
+# 2. Navigate to folder
+cd "c:\Users\sarat\OneDrive\Desktop\New folder\8-Puzzle game\web_app"
+
+# 3. Install dependencies
+python -m pip install --upgrade pip
+python -m pip install streamlit numpy
+
+# 4. Run the app
+python -m streamlit run app.py
+
+
+══════════════════════════════════════════════════════════════════
+                    WHAT HAPPENS WHEN YOU RUN?
+══════════════════════════════════════════════════════════════════
+
+When you run: streamlit run app.py
+
+You will see:
+  You can now view your Streamlit app in your browser.
+
+  Local URL: http://localhost:8501
+  Network URL: http://192.168.x.x:8501
+
+Browser automatically open ஆகும்!
+
+
+══════════════════════════════════════════════════════════════════
+                    PYTHON DOWNLOAD LINKS
+══════════════════════════════════════════════════════════════════
+
+Official Python Website:
+  https://www.python.org/downloads/
+
+Direct Download (Windows):
+  https://www.python.org/ftp/python/3.12.1/python-3.12.1-amd64.exe
+
+⚠️ REMEMBER: "Add Python to PATH" tick செய்ய மறக்காதீர்கள்!
+
+
+══════════════════════════════════════════════════════════════════
+                    AFTER INSTALLATION
+══════════════════════════════════════════════════════════════════
+
+✅ Python installed
+✅ Streamlit & NumPy installed
+✅ Web app running
+✅ Browser opened at http://localhost:8501
+✅ Playing the game!
+
+
+══════════════════════════════════════════════════════════════════
+                    NEED MORE HELP?
+══════════════════════════════════════════════════════════════════
+
+1. Python installation video tutorials YouTube இல் பார்க்கலாம்
+2. "How to install Python on Windows" search செய்யுங்கள்
+3. Official documentation: https://docs.python.org/
+
+
+══════════════════════════════════════════════════════════════════
+                    SUMMARY
+══════════════════════════════════════════════════════════════════
+
+இப்போது செய்ய வேண்டியவை:
+
+1. ✅ Python download & install (PATH option tick)
+2. ✅ Computer restart (optional but recommended)
+3. ✅ Open PowerShell/CMD
+4. ✅ Run: python -m pip install streamlit numpy
+5. ✅ Run: python -m streamlit run app.py
+6. ✅ Enjoy the game! 🎮
+
+
+════════════════════════════════════════════════════════════════════
+           PYTHON INSTALL செய்தால் WEB APP READY! 🚀
+════════════════════════════════════════════════════════════════════

@@ -1,0 +1,177 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║         8-PUZZLE WEB APP - QUICK START GUIDE (TAMIL)           ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+🌐 STREAMLIT WEB APPLICATION
+══════════════════════════════════════════════════════════════════
+
+இந்த web application ஐ run செய்ய:
+
+
+📋 STEP 1: PYTHON INSTALL செய்யுங்கள்
+══════════════════════════════════════════════════════════════════
+Python இல்லை என்றால்:
+1. https://www.python.org/downloads/ க்கு செல்லுங்கள்
+2. Latest Python version download செய்யுங்கள்
+3. Install செய்யும்போது "Add Python to PATH" tick செய்யுங்கள்
+
+
+📦 STEP 2: DEPENDENCIES INSTALL செய்யுங்கள்
+══════════════════════════════════════════════════════════════════
+PowerShell அல்லது CMD open செய்து:
+
+cd "c:\Users\sarat\OneDrive\Desktop\New folder\8-Puzzle game\web_app"
+
+பிறகு இந்த command run செய்யுங்கள்:
+
+python -m pip install streamlit numpy
+
+அல்லது:
+
+pip install streamlit numpy
+
+
+🚀 STEP 3: WEB APP RUN செய்யுங்கள்
+══════════════════════════════════════════════════════════════════
+streamlit run app.py
+
+Browser automatically open ஆகும்!
+இல்லை என்றால் இந்த link open செய்யுங்கள்:
+http://localhost:8501
+
+
+🎮 WEB APP FEATURES
+══════════════════════════════════════════════════════════════════
+✨ Beautiful gradient UI with animations
+✨ Click buttons அல்லது keyboard arrows use செய்யலாம்
+✨ Move counter & timer
+✨ 3 difficulty levels (Easy, Medium, Hard)
+✨ Hint system
+✨ Win celebration with balloons & snow
+✨ Responsive design
+
+
+🎯 CONTROLS
+══════════════════════════════════════════════════════════════════
+⬆️ Up Arrow    - Tile கீழே move ஆகும்
+⬇️ Down Arrow  - Tile மேலே move ஆகும்
+⬅️ Left Arrow  - Tile வலதுபுறம் move ஆகும்
+➡️ Right Arrow - Tile இடதுபுறம் move ஆகும்
+
+
+📱 SIDEBAR OPTIONS
+══════════════════════════════════════════════════════════════════
+🎯 Difficulty Level - Easy/Medium/Hard select செய்யுங்கள்
+🔄 New Game - புதிய game start செய்யுங்கள்
+📊 Statistics - Moves & Time பார்க்கலாம்
+💡 Hint - Next move suggestion கிடைக்கும்
+
+
+🎨 UI HIGHLIGHTS
+══════════════════════════════════════════════════════════════════
+• Purple-violet gradient background
+• 3D tile effects with shadows
+• Hover animations
+• Smooth transitions
+• Win celebration effects
+
+
+🏆 GOAL
+══════════════════════════════════════════════════════════════════
+Numbers ஐ இப்படி arrange செய்யுங்கள்:
+
+1 2 3
+4 5 6
+7 8 _
+
+
+⚙️ TROUBLESHOOTING
+══════════════════════════════════════════════════════════════════
+
+Problem: "Python was not found"
+Solution: Python install செய்து PATH add செய்யுங்கள்
+
+Problem: "pip is not recognized"
+Solution: python -m pip use செய்யுங்கள்
+
+Problem: Port already in use
+Solution: streamlit run app.py --server.port 8502
+
+Problem: Browser open ஆகவில்லை
+Solution: Manually http://localhost:8501 open செய்யுங்கள்
+
+
+📂 FILE STRUCTURE
+══════════════════════════════════════════════════════════════════
+web_app/
+├── app.py              # Main Streamlit application
+├── requirements.txt    # Python dependencies
+├── README.md          # Documentation (English)
+└── QUICK_START_TAMIL.txt  # This file
+
+
+💡 TIPS
+══════════════════════════════════════════════════════════════════
+• Easy level இல் start செய்யுங்கள்
+• Hint button use செய்து learn செய்யலாம்
+• Keyboard arrows fast ஆக play செய்ய உதவும்
+• Statistics track செய்து improve செய்யுங்கள்
+
+
+🌟 FEATURES COMPARISON
+══════════════════════════════════════════════════════════════════
+
+Console Version (C++):
+✓ Fast execution
+✓ No dependencies
+✓ Simple text UI
+✗ Basic graphics
+
+Web Version (Streamlit):
+✓ Beautiful modern UI
+✓ Interactive buttons
+✓ Animations & effects
+✓ Hint system
+✓ Multiple difficulty levels
+✓ Statistics tracking
+✓ Browser-based (எங்கும் access செய்யலாம்)
+
+
+🚀 DEPLOYMENT (OPTIONAL)
+══════════════════════════════════════════════════════════════════
+உங்கள் app ஐ online host செய்ய:
+
+1. Streamlit Cloud (Free):
+   - GitHub repository create செய்யுங்கள்
+   - share.streamlit.io க்கு செல்லுங்கள்
+   - Repository connect செய்து deploy செய்யுங்கள்
+
+2. Heroku:
+   - Heroku account create செய்யுங்கள்
+   - App deploy செய்யுங்கள்
+
+
+📚 DOCUMENTATION
+══════════════════════════════════════════════════════════════════
+More details:
+- web_app/README.md - Full English documentation
+- ../docs/ - Algorithm & explanation
+- ../QUICK_START.txt - Console version guide
+
+
+✅ CHECKLIST
+══════════════════════════════════════════════════════════════════
+[ ] Python installed
+[ ] Streamlit & NumPy installed
+[ ] Web app running
+[ ] Browser opened
+[ ] Game working
+
+
+════════════════════════════════════════════════════════════════════
+           WEB APP READY! ENJOY PLAYING! 🎮
+════════════════════════════════════════════════════════════════════
+
+Questions? README.md file பார்க்கவும்!

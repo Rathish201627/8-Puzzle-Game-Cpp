@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium 8-Puzzle Game</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+
+        :root {
+            --bg-color: #0f172a;
+            --card-color: #1e293b;
+            --accent-color: #3b82f6;
+            --text-color: #f8fafc;
+            --tile-color: #334155;
+            --tile-text: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: var(--card-color);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 400px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        h1 {
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #60a5fa, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .puzzle-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tile {
+            width: 100%;
+            padding-top: 100%;
+            position: relative;
+            background: var(--tile-color);
+            color: var(--tile-text);
+            border-radius: 8px;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select: none;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.05);
+        }
+
+        .tile:hover {
+            background: #475569;
+            transform: scale(1.02);
+        }
+
+        .tile span {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .tile.empty {
+            background: transparent;
+            cursor: default;
+            box-shadow: none;
+        }
+
+        .tile.empty:hover {
+            transform: none;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .win-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .win-overlay h2 {
+            font-size: 3rem;
+            color: #4ade80;
+            margin-bottom: 1rem;
+        }
+
+        .controls-hint {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>8-PUZZLE</h1>
+        <div class="stats">
+            <span>Moves: <span id="moveCount">0</span></span>
+            <span>Time: <span id="timer">00:00</span></span>
+        </div>
+
+        <div class="puzzle-board" id="board">
+            <!-- Tiles will be generated here -->
+        </div>
+
+        <button class="btn" onclick="shuffleGame()">Shuffle</button>
+        <p class="controls-hint">Use <b>Mouse Click</b> or <b>Arrow Keys</b></p>
+    </div>
+
+    <div class="win-overlay" id="winOverlay">
+        <h2>SOLVED!</h2>
+        <p id="finalStats">Moves: 0 | Time: 00:00</p>
+        <br>
+        <button class="btn" onclick="closeWinOverlay()">Play Again</button>
+    </div>
+
+    <script>
+        let board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        let moves = 0;
+        let timerSeconds = 0;
+        let timerInterval;
+
+        const boardEl = document.getElementById('board');
+        const moveCountEl = document.getElementById('moveCount');
+        const timerEl = document.getElementById('timer');
+        const winOverlay = document.getElementById('winOverlay');
+
+        function renderBoard() {
+            boardEl.innerHTML = '';
+            board.forEach((tile, index) => {
+                const div = document.createElement('div');
+                div.className = 'tile' + (tile === 0 ? ' empty' : '');
+                if (tile !== 0) div.innerHTML = `<span>${tile}</span>`;
+                div.onclick = () => moveTile(index);
+                boardEl.appendChild(div);
+            });
+        }
+
+        function moveTile(index) {
+            const emptyIndex = board.indexOf(0);
+            const validMoves = [index - 1, index + 1, index - 3, index + 3];
+
+            // Prevent wrap-around moves on left/right edges
+            const isEdgeMove = (index % 3 === 0 && emptyIndex === index - 1) ||
+                ((index + 1) % 3 === 0 && emptyIndex === index + 1);
+
+            if (validMoves.includes(emptyIndex) && !isEdgeMove) {
+                [board[index], board[emptyIndex]] = [board[emptyIndex], board[index]];
+                moves++;
+                moveCountEl.innerText = moves;
+                renderBoard();
+                checkWin();
+            }
+        }
+
+        function checkWin() {
+            const winState = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+            if (board.every((val, index) => val === winState[index]) && moves > 0) {
+                clearInterval(timerInterval);
+                document.getElementById('finalStats').innerText =
+                    `Moves: ${moves} | Time: ${timerEl.innerText}`;
+                winOverlay.style.display = 'flex';
+            }
+        }
+
+        function shuffleGame() {
+            // Start from solved state
+            board = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+
+            // Randomly move tiles to ensure it's solvable
+            for (let i = 0; i < 200; i++) {
+                const emptyIndex = board.indexOf(0);
+                const possibleMoves = [];
+                if (emptyIndex % 3 > 0) possibleMoves.push(emptyIndex - 1);
+                if (emptyIndex % 3 < 2) possibleMoves.push(emptyIndex + 1);
+                if (emptyIndex > 2) possibleMoves.push(emptyIndex - 3);
+                if (emptyIndex < 6) possibleMoves.push(emptyIndex + 3);
+
+                const randomMove = possibleMoves[Math.floor(Math.random() * possibleMoves.length)];
+                [board[emptyIndex], board[randomMove]] = [board[randomMove], board[emptyIndex]];
+            }
+
+            moves = 0;
+            moveCountEl.innerText = moves;
+            resetTimer();
+            renderBoard();
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerSeconds = 0;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                const mins = Math.floor(timerSeconds / 60).toString().padStart(2, '0');
+                const secs = (timerSeconds % 60).toString().padStart(2, '0');
+                timerEl.innerText = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function closeWinOverlay() {
+            winOverlay.style.display = 'none';
+            shuffleGame();
+        }
+
+        // Keyboard support
+        window.addEventListener('keydown', (e) => {
+            const emptyIndex = board.indexOf(0);
+            let moveIndex = -1;
+            if (e.key === 'ArrowUp' && emptyIndex < 6) moveIndex = emptyIndex + 3;
+            if (e.key === 'ArrowDown' && emptyIndex > 2) moveIndex = emptyIndex - 3;
+            if (e.key === 'ArrowLeft' && emptyIndex % 3 < 2) moveIndex = emptyIndex + 1;
+            if (e.key === 'ArrowRight' && emptyIndex % 3 > 0) moveIndex = emptyIndex - 1;
+
+            if (moveIndex !== -1) moveTile(moveIndex);
+        });
+
+        shuffleGame();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,128 @@
+╔════════════════════════════════════════════════════════════════╗
+║                                                                ║
+║              8-PUZZLE GAME - QUICK START GUIDE                 ║
+║                                                                ║
+╚════════════════════════════════════════════════════════════════╝
+
+📁 PROJECT LOCATION
+══════════════════════════════════════════════════════════════════
+c:\Users\sarat\OneDrive\Desktop\New folder\8-Puzzle game
+
+
+🎮 HOW TO RUN THE GAME
+══════════════════════════════════════════════════════════════════
+Option 1: Double-click the executable
+   → Navigate to: build\8puzzle.exe
+   → Double-click to run
+
+Option 2: Run from command line
+   → Open PowerShell/CMD
+   → cd "c:\Users\sarat\OneDrive\Desktop\New folder\8-Puzzle game"
+   → build\8puzzle.exe
+
+
+🎯 GAME CONTROLS
+══════════════════════════════════════════════════════════════════
+W - Move tile DOWN    (empty space moves UP)
+A - Move tile RIGHT   (empty space moves LEFT)
+S - Move tile UP      (empty space moves DOWN)
+D - Move tile LEFT    (empty space moves RIGHT)
+Q - Quit game
+
+Note: Press Enter after each key
+
+
+🏆 GOAL
+══════════════════════════════════════════════════════════════════
+Arrange the tiles like this:
+
+    +-------+-------+-------+
+    |   1   |   2   |   3   |
+    +-------+-------+-------+
+    |   4   |   5   |   6   |
+    +-------+-------+-------+
+    |   7   |   8   |       |
+    +-------+-------+-------+
+
+
+📚 DOCUMENTATION FILES
+══════════════════════════════════════════════════════════════════
+1. README.md              - Project overview
+2. PROJECT_SUMMARY.md     - Complete project summary
+3. COMPILATION_GUIDE.md   - How to compile
+4. docs/ALGORITHM.md      - Algorithm explanation
+5. docs/EXPLANATION.md    - Step-by-step guide
+6. docs/VIVA_QUESTIONS.md - Viva preparation (20+ Q&A)
+7. docs/SAMPLE_OUTPUT.txt - Sample game output
+
+
+🛠️ TO RECOMPILE
+══════════════════════════════════════════════════════════════════
+g++ src/main.cpp -o build/8puzzle.exe
+
+
+✅ PROJECT STATUS
+══════════════════════════════════════════════════════════════════
+[✓] Source code complete (300+ lines)
+[✓] Successfully compiled
+[✓] Executable created (54 KB)
+[✓] All documentation ready
+[✓] Viva questions prepared
+[✓] Sample output provided
+[✓] Ready for submission!
+
+
+📖 FOR VIVA PREPARATION
+══════════════════════════════════════════════════════════════════
+1. Read docs/VIVA_QUESTIONS.md (20+ questions with answers)
+2. Understand the algorithm (docs/ALGORITHM.md)
+3. Review the code explanation (docs/EXPLANATION.md)
+4. Practice running the game
+5. Be ready to explain:
+   - How the puzzle works
+   - Movement logic
+   - Win checking
+   - Time/space complexity
+
+
+🎓 MINI PROJECT CHECKLIST
+══════════════════════════════════════════════════════════════════
+[✓] Complete C++ source code with comments
+[✓] Compiled executable
+[✓] Algorithm documentation
+[✓] Step-by-step explanation
+[✓] Viva questions and answers
+[✓] Sample output
+[✓] README file
+[✓] Proper folder structure
+
+
+💡 QUICK TIPS
+══════════════════════════════════════════════════════════════════
+• The initial puzzle can be solved in 4 moves
+• Try: D, S, A, D (one solution)
+• Invalid moves are caught and displayed
+• Move counter only increments for valid moves
+• You can quit anytime with 'Q'
+
+
+🚀 NEXT STEPS
+══════════════════════════════════════════════════════════════════
+1. Run the game to understand how it works
+2. Read through the source code (src/main.cpp)
+3. Study the algorithm (docs/ALGORITHM.md)
+4. Prepare for viva (docs/VIVA_QUESTIONS.md)
+5. Practice explaining the logic
+
+
+📞 NEED HELP?
+══════════════════════════════════════════════════════════════════
+• Check README.md for overview
+• Read EXPLANATION.md for detailed code walkthrough
+• Review VIVA_QUESTIONS.md for common questions
+• See SAMPLE_OUTPUT.txt for example gameplay
+
+
+════════════════════════════════════════════════════════════════════
+                    GOOD LUCK WITH YOUR PROJECT! 🎉
+════════════════════════════════════════════════════════════════════
