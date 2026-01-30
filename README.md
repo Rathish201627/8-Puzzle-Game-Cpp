@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 8-PUZZLE GAME - MINI PROJECT
 
 ## Project Overview
@@ -273,3 +274,6 @@ For questions or issues:
 **Happy Coding! 🎮**
 
 *This project demonstrates fundamental programming concepts and makes an excellent mini project for college coursework.*
+=======
+# 8-Puzzle-Game-Cpp
+>>>>>>> d2274bd669e963cea00e8693fdd1281fd0461fbb
